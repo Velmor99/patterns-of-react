@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import { nanoid } from 'nanoid';
 import styles from './App.module.css';
 import { TracksCell } from './components/tracks-cell';
@@ -34,8 +34,6 @@ const App = () => {
     hours: 0,
     date: new Date().toISOString().split('T')[0],
   });
-  const tableContainerRef = useRef<HTMLDivElement>(null);
-  const currentDayRef = useRef<HTMLTableCellElement>(null);
 
   useEffect(() => {
     fetchTracks();
@@ -64,25 +62,6 @@ const App = () => {
   useEffect(() => {
     fetchTracks();
   }, [selectedMonth, selectedYear]);
-
-  useEffect(() => {
-    const today = new Date();
-    if (
-      today.getMonth() === selectedMonth &&
-      today.getFullYear() === selectedYear &&
-      currentDayRef.current &&
-      tableContainerRef.current
-    ) {
-      const container = tableContainerRef.current;
-      const cell = currentDayRef.current;
-      const containerWidth = container.offsetWidth;
-      const cellLeft = cell.offsetLeft;
-      const cellWidth = cell.offsetWidth;
-
-      // Center the current day in the container
-      container.scrollLeft = cellLeft - containerWidth / 2 + cellWidth / 2;
-    }
-  }, [selectedMonth, selectedYear, hideWeekends]);
 
   const fetchTracks = async () => {
     try {
@@ -322,18 +301,8 @@ const App = () => {
       </div>
 
       <TracksTable
-        tableContainerRef={tableContainerRef}
-        days={getVisibleDays().map((day) => (
-          <TracksDayHeadCell
-            getWeekday={getWeekday}
-            currentDayRef={currentDayRef}
-            selectedMonth={selectedMonth}
-            selectedYear={selectedYear}
-            day={day}
-          />
-        ))}
-      >
-        {getUniqueTasks().map((task) => (
+        tasks={getUniqueTasks()}
+        renderTasks={(task) => (
           <TrackTaskRow
             task={task}
             getTaskTotal={getTaskTotal}
@@ -359,12 +328,22 @@ const App = () => {
               />
             ))}
           />
+        )}
+        renderDays={(currentDayRef) => getVisibleDays().map((day) => (
+          <TracksDayHeadCell
+            getWeekday={getWeekday}
+            currentDayRef={currentDayRef}
+            selectedMonth={selectedMonth}
+            selectedYear={selectedYear}
+            day={day}
+          />
         ))}
-        <TracksSummaryRow
+        summary={<TracksSummaryRow
           getDayTotal={getDayTotal}
           getMonthTotal={getMonthTotal}
           getVisibleDays={getVisibleDays}
-        />
+        />}
+      >
       </TracksTable>
 
       {isModalOpen && (
