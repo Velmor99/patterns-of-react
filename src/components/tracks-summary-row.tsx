@@ -1,16 +1,16 @@
 export function TracksSummaryRow({
-  getVisibleDays,
+  visibleDays,
   getDayTotal,
   getMonthTotal,
 }: {
-  getVisibleDays: () => number[];
+  visibleDays: number[];
   getDayTotal: (day: number) => number;
   getMonthTotal: () => number;
 }) {
   return (
     <tr>
       <td>Total</td>
-      {getVisibleDays().map((day) => (
+      {visibleDays.map((day) => (
         <td key={`total-${day}`}>{getDayTotal(day)}</td>
       ))}
       <td>{getMonthTotal()}</td>

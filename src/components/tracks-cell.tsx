@@ -1,14 +1,14 @@
-import type { Track } from '../App';
+import type { Track } from '../hooks/use-tracks';
 import styles from '../App.module.css';
 
 export function TracksCell({
-  handleCellClick,
+  onCellClick,
   getDayTracks,
   day,
   task,
   tracks,
 }: {
-  handleCellClick: (day: number, task: string) => void;
+  onCellClick: (day: number, task: string) => void;
   getDayTracks: (day: number, task: string) => Track[];
   day: number;
   task: string;
@@ -18,7 +18,7 @@ export function TracksCell({
     <td
       key={`${day}-${task}`}
       className={styles.cell}
-      onClick={() => handleCellClick(day, task)}
+      onClick={() => onCellClick(day, task)}
     >
       {(() => {
         const dayTracks = getDayTracks(day, task);

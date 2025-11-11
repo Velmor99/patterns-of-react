@@ -1,0 +1,11 @@
+import { useMemo } from "react";
+import type { Track } from "./use-tracks";
+
+export function useTasks({ tracks }: { tracks: Track[] }) {
+  const uniqueTasks = useMemo(
+    () => Array.from(new Set(tracks.map((track) => track.task))),
+    [tracks]
+  );
+
+  return { uniqueTasks };
+}

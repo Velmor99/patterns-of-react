@@ -3,14 +3,12 @@ import styles from '../App.module.css';
 export function TracksTable({
   days,
   children,
-  tableContainerRef,
 }: {
   days: React.ReactNode;
   children: React.ReactNode;
-  tableContainerRef: React.Ref<HTMLDivElement>;
 }) {
   return (
-    <div className={styles.tableContainer} ref={tableContainerRef}>
+    <div className={styles.tableContainer}>
       <table className={styles.table}>
         <thead>
           <tr>
